@@ -1,32 +1,33 @@
 # Système de recommandation des stages — StageFinder
 
-StageFinder est une application web développée avec Python et Streamlit. Elle aide les étudiants et les candidats à rechercher des entreprises susceptibles de proposer un stage en fonction de leur profil.
+StageFinder est une application web développée avec **Python** et **Streamlit**. Elle accompagne les étudiants et les candidats dans leur recherche de stage en analysant leur CV et en recommandant des entreprises dont les domaines et les compétences correspondent à leur profil.
 
-## Objectif
+## Objectif du projet
 
-Analyser automatiquement un CV, identifier les compétences et le domaine du candidat, puis recommander les entreprises les plus proches de son profil afin de faciliter sa recherche de stage.
+L'objectif est de faciliter la recherche de stage : le candidat importe son CV, le système extrait les informations utiles, construit un profil de compétences, puis compare ce profil aux entreprises enregistrées dans la base de données afin de proposer les correspondances les plus pertinentes.
 
 ## Fonctionnalités
 
-- Importation d'un CV au format PDF ou DOCX.
+- Importation d'un CV au format **PDF** ou **DOCX**.
 - Extraction et normalisation du texte du CV.
-- Détection automatique des compétences, du domaine et de la ville.
-- Possibilité de vérifier et modifier les informations détectées.
-- Comparaison du profil avec les entreprises présentes dans le fichier de données.
-- Classement des entreprises selon un score de compatibilité.
-- Affichage des entreprises recommandées dans un tableau et sur une carte.
+- Détection automatique des compétences, du domaine professionnel et de la ville.
+- Vérification et modification manuelle des informations détectées.
+- Comparaison du profil avec les entreprises du fichier `entreprises.csv`.
+- Classement des entreprises par score de compatibilité.
+- Affichage de la ville, de la distance, des compétences communes et du score.
+- Visualisation de la localisation des entreprises sur une carte.
 
-## Méthode de recommandation
+## Comment fonctionne la recommandation ?
 
-Le système calcule un score final à partir de trois critères :
+Le système compare le profil du candidat avec les informations de chaque entreprise. Le score final est calculé à partir de trois critères :
 
-| Critère | Pondération | Description |
+| Critère | Pondération | Explication |
 |---|---:|---|
-| Compétences | 60 % | Compare les compétences du candidat avec celles indiquées pour l'entreprise. |
-| Domaine | 20 % | Vérifie si le domaine du candidat correspond à celui de l'entreprise. |
-| Distance | 20 % | Favorise les entreprises situées à proximité de la ville du candidat. |
+| Correspondance des compétences | 60 % | Mesure la part des compétences demandées par l'entreprise qui sont présentes dans le profil du candidat. |
+| Correspondance du domaine | 20 % | Vérifie si le domaine sélectionné par le candidat correspond au domaine de l'entreprise. |
+| Proximité géographique | 20 % | Favorise les entreprises situées à proximité de la ville du candidat. |
 
-Les entreprises sont ensuite triées par score décroissant. Le score représente une compatibilité calculée par le système ; il ne garantit pas qu'une entreprise propose actuellement un stage.
+Les entreprises sont ensuite triées du score le plus élevé au plus faible. Le score indique une **compatibilité calculée**, et non une probabilité d'obtenir un stage.
 
 ## Technologies utilisées
 
@@ -72,12 +73,12 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-4. Importer un CV PDF ou DOCX dans la barre latérale pour commencer.
+4. Importer un CV PDF ou DOCX, vérifier les informations extraites et consulter les entreprises recommandées.
 
-## Données
+## Données et limites actuelles
 
-Le fichier `entreprises.csv` contient un jeu de données d'exemple utilisé pour tester le système. Les entreprises et leurs informations doivent être vérifiées et actualisées avant toute utilisation réelle.
+Le fichier `entreprises.csv` contient les entreprises de démonstration utilisées par la version actuelle. Les recommandations sont donc limitées aux entreprises présentes dans ce fichier. Le projet ne réalise pas encore de recherche automatique en temps réel sur Internet et ne vérifie pas si une entreprise dispose actuellement d'une offre de stage. Il est nécessaire de contacter les entreprises pour confirmer les possibilités de stage.
 
-## Limites actuelles
+## Auteur
 
-La version actuelle recommande des entreprises à partir du jeu de données CSV fourni. Elle n'effectue pas encore une recherche automatique en temps réel sur Internet et ne confirme pas la disponibilité effective d'offres de stage.
+Projet réalisé dans le cadre d'une formation en Intelligence Artificielle et Data Analysis.
